@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portugal — September 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      color: #2c2c2c;
+      background: #faf8f5;
+    }
+
+    /* ── Typography ── */
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      color: #8b6f47;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #555;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #8b6f47; text-decoration: none; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=1920&q=85');
+      background-size: cover;
+      background-position: center 40%;
+      filter: brightness(0.55);
+    }
+    .hero-content {
+      position: relative;
+      text-align: center;
+      color: #fff;
+      padding: 0 24px;
+    }
+    .hero-eyebrow {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #d4a96a;
+      margin-bottom: 20px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.55);
+    }
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.92);
+      margin-bottom: 40px;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.55);
+    }
+    .hero-meta {
+      display: flex;
+      gap: 48px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item { text-align: center; }
+    .hero-meta-item .label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #d4a96a;
+      display: block;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+    }
+    .hero-meta-item .value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #fff;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.55);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.4);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%, 100% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ── Sections ── */
+    section { padding: 100px 0; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #8b6f47;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #1a1a1a;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .section-intro {
+      font-size: 1.05rem;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 60px;
+    }
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: #d4a96a;
+      margin: 20px 0 40px;
+    }
+
+    /* ── Map Section ── */
+    #map { background: #f0ece4; }
+    .map-wrapper {
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      margin-bottom: 60px;
+    }
+    .map-wrapper iframe {
+      display: block;
+      width: 100%;
+      height: 480px;
+      border: 0;
+    }
+    .route-stops {
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .route-stop {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .stop-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #8b6f47;
+      flex-shrink: 0;
+    }
+    .stop-dot.start { background: #2e7d32; }
+    .stop-dot.end { background: #c62828; }
+    .stop-info { line-height: 1.4; }
+    .stop-city {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+    .stop-dates { font-size: 0.78rem; color: #888; letter-spacing: 0.05em; }
+    .route-line {
+      width: 40px;
+      height: 1px;
+      background: #ccc;
+      margin: 0 8px;
+    }
+    .route-arrow {
+      color: #ccc;
+      font-size: 1rem;
+      margin: 0 4px;
+    }
+
+    /* ── Destinations Grid ── */
+    #destinations { background: #faf8f5; }
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+    .dest-card {
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .dest-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+    .dest-card-image {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+    }
+    .dest-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .dest-card:hover .dest-card-image img { transform: scale(1.05); }
+    .dest-card-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 2px;
+    }
+    .dest-card-body { padding: 28px 28px 32px; flex: 1; display: flex; flex-direction: column; }
+    .dest-card-body h3 {
+      font-size: 1.4rem;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+    .dest-card-dates {
+      font-size: 0.78rem;
+      color: #8b6f47;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .dest-card-body p {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .dest-card-sights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    .dest-card-sights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: #555;
+    }
+    .dest-card-sights li::before {
+      content: '→';
+      color: #d4a96a;
+      font-size: 0.8rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .dest-card-sights a {
+      color: #555;
+      border-bottom: 1px solid #ddd;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .dest-card-sights a:hover {
+      color: #8b6f47;
+      border-color: #8b6f47;
+      text-decoration: none;
+    }
+    .dest-hotel-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8b6f47;
+      border-bottom: 1px solid #d4a96a;
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+    }
+    .dest-hotel-link:hover { opacity: 0.7; text-decoration: none; }
+
+    /* ── Photo Strip ── */
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 60px 0 0;
+    }
+    .photo-strip-item {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 3px;
+    }
+    .photo-strip-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .photo-strip-item:hover img { transform: scale(1.08); }
+
+    /* ── Agenda ── */
+    #agenda { background: #fff; }
+    .agenda-table-wrap { overflow-x: auto; }
+    .agenda-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .agenda-table th {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8b6f47;
+      padding: 14px 20px;
+      text-align: left;
+      border-bottom: 2px solid #e8e0d5;
+    }
+    .agenda-table td {
+      padding: 18px 20px;
+      border-bottom: 1px solid #f0ece4;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .agenda-table tr:last-child td { border-bottom: none; }
+    .agenda-table tr:hover td { background: #faf8f5; }
+    .day-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #e8e0d5;
+      line-height: 1;
+    }
+    .agenda-date { font-size: 0.78rem; color: #aaa; margin-top: 2px; letter-spacing: 0.05em; }
+    .agenda-location {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+    .agenda-activity { color: #555; font-size: 0.875rem; }
+    .agenda-activity a {
+      color: #8b6f47;
+      text-decoration: underline;
+      text-decoration-color: rgba(139, 111, 71, 0.3);
+      text-underline-offset: 2px;
+    }
+    .agenda-activity a:hover {
+      color: #6b5237;
+      text-decoration-color: rgba(107, 82, 55, 0.6);
+    }
+    .agenda-note {
+      display: inline-block;
+      background: #fef4e8;
+      color: #b07d35;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 6px;
+    }
+    .agenda-sleep {
+      font-size: 0.85rem;
+      color: #888;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .tag-lisbon { background: #e8f4f8; color: #1976a8; }
+    .tag-lagos { background: #fff3e0; color: #e65100; }
+    .tag-porto { background: #f3e5f5; color: #7b1fa2; }
+    .tag-madeira { background: #e8f5e9; color: #2e7d32; }
+    .tag-travel { background: #fce4ec; color: #c2185b; }
+
+    /* ── Transportation ── */
+    #transport { background: #faf8f5; }
+    .transport-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+    .transport-card {
+      background: #fff;
+      border-radius: 4px;
+      padding: 32px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    }
+    .transport-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+    .transport-card h3 {
+      font-size: 1.2rem;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+    .transport-card p {
+      font-size: 0.875rem;
+      color: #777;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .transport-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8b6f47;
+      border-bottom: 1px solid #d4a96a;
+      padding-bottom: 2px;
+    }
+    .transport-link:hover { opacity: 0.7; text-decoration: none; }
+
+    /* ── Budget ── */
+    #budget { background: #1a1612; color: #e8e0d5; }
+    #budget .section-label { color: #d4a96a; }
+    #budget .section-title { color: #f5f0e8; }
+    #budget .section-intro { color: #aaa; }
+    #budget .divider { background: #d4a96a; }
+    .budget-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .budget-table { width: 100%; border-collapse: collapse; }
+    .budget-table tr { border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .budget-table tr:last-child { border-bottom: none; }
+    .budget-table td { padding: 16px 0; font-size: 0.9rem; color: #ccc; }
+    .budget-table td:last-child { text-align: right; font-weight: 700; color: #e8e0d5; }
+    .budget-table .total-row td { color: #d4a96a; font-family: 'Playfair Display', serif; font-size: 1.1rem; border-top: 1px solid #d4a96a; padding-top: 20px; }
+    .budget-highlight {
+      background: linear-gradient(135deg, #8b6f47 0%, #c9a96e 100%);
+      border-radius: 4px;
+      padding: 48px;
+      text-align: center;
+    }
+    .budget-highlight .label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 12px;
+    }
+    .budget-highlight .amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .budget-highlight .per-person {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 32px;
+    }
+    .budget-stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      font-size: 0.85rem;
+    }
+    .budget-stat-row .stat-label { color: rgba(255,255,255,0.7); }
+    .budget-stat-row .stat-value { color: #fff; font-weight: 700; }
+    .exchange-note {
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: #888;
+      text-align: center;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #111;
+      color: #555;
+      text-align: center;
+      padding: 48px 40px;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+    }
+    footer .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #8b6f47;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .dest-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { gap: 18px; }
+      .nav-links a { font-size: 0.7rem; }
+      section { padding: 70px 0; }
+      .container { padding: 0 24px; }
+      .dest-grid { grid-template-columns: 1fr; }
+      .budget-grid { grid-template-columns: 1fr; }
+      .route-stops { flex-direction: column; gap: 16px; }
+      .route-line, .route-arrow { display: none; }
+      .hero-meta { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <span class="nav-brand">Portugal '26</span>
+    <ul class="nav-links">
+      <li><a href="#map">Map</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#transport">Transport</a></li>
+      <li><a href="#budget">Budget</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Anahita &amp; Brad · September 2026</p>
+      <h1 class="hero-title">Portugal</h1>
+      <p class="hero-subtitle">Lisbon · Lagos · Porto · Madeira</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="label">Departure</span>
+          <span class="value">Sept 11, 2026</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="label">Return</span>
+          <span class="value">Sept 26, 2026</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="label">Duration</span>
+          <span class="value">15 Nights</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- Map -->
+  <section id="map">
+    <div class="container">
+      <span class="section-label">The Route</span>
+      <h2 class="section-title">Where We're Going</h2>
+      <div class="divider"></div>
+      <p class="section-intro">From the cobblestone hills of Lisbon to the golden cliffs of the Algarve, the wine cellars of Porto, and the volcanic peaks of Madeira — four destinations, fifteen nights.</p>
+      <div class="map-wrapper">
+        <div id="trip-map" style="width:100%;height:480px;"></div>
+      </div>
+
+      <!-- Route stops -->
+      <div class="route-stops">
+        <div class="route-stop">
+          <div class="stop-dot start"></div>
+          <div class="stop-info">
+            <div class="stop-city">Toronto (YYZ)</div>
+            <div class="stop-dates">Depart Sept 11 · 5:00 PM</div>
+          </div>
+        </div>
+        <div class="route-arrow">✈</div>
+        <div class="route-stop">
+          <div class="stop-dot"></div>
+          <div class="stop-info">
+            <div class="stop-city">Lisbon</div>
+            <div class="stop-dates">Sept 12–14 · 3 nights</div>
+          </div>
+        </div>
+        <div class="route-line"></div>
+        <div class="route-stop">
+          <div class="stop-dot"></div>
+          <div class="stop-info">
+            <div class="stop-city">Lagos</div>
+            <div class="stop-dates">Sept 15–17 · 3 nights</div>
+          </div>
+        </div>
+        <div class="route-line"></div>
+        <div class="route-stop">
+          <div class="stop-dot"></div>
+          <div class="stop-info">
+            <div class="stop-city">Porto</div>
+            <div class="stop-dates">Sept 18–20 · 3 nights</div>
+          </div>
+        </div>
+        <div class="route-line"></div>
+        <div class="route-stop">
+          <div class="stop-dot"></div>
+          <div class="stop-info">
+            <div class="stop-city">Madeira</div>
+            <div class="stop-dates">Sept 21–23 · 3 nights</div>
+          </div>
+        </div>
+        <div class="route-line"></div>
+        <div class="route-stop">
+          <div class="stop-dot"></div>
+          <div class="stop-info">
+            <div class="stop-city">Lisbon</div>
+            <div class="stop-dates">Sept 24–25 · 2 nights</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations -->
+  <section id="destinations">
+    <div class="container">
+      <span class="section-label">The Destinations</span>
+      <h2 class="section-title">Four Cities, One Journey</h2>
+      <div class="divider"></div>
+      <p class="section-intro">A carefully crafted route through Portugal's greatest hits — each city offering something entirely different.</p>
+
+      <div class="dest-grid">
+
+        <!-- Lisbon -->
+        <div class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1513689125086-6c432170e843?w=800&q=80" alt="Lisbon" loading="lazy" />
+            <div class="dest-card-badge">Lisbon</div>
+          </div>
+          <div class="dest-card-body">
+            <h3>Lisboa</h3>
+            <div class="dest-card-dates">Sept 12–14 · 3 Nights</div>
+            <ul class="dest-card-sights">
+              <li><a href="https://www.google.com/search?q=Bel%C3%A9m+Tower" target="_blank">Belém Tower</a></li>
+              <li><a href="https://www.google.com/search?q=Pena+Palace+Sintra" target="_blank">Sintra — Pena Palace</a></li>
+              <li><a href="https://www.google.com/search?q=Mafra+National+Palace" target="_blank">Mafra National Palace</a></li>
+            </ul>
+            <a href="https://www.editoryhotels.com/riverside-apolonia-lisboa/" target="_blank" class="dest-hotel-link">🏨 The Editory Riverside — €205/night</a>
+          </div>
+        </div>
+
+        <!-- Lagos -->
+        <div class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Lagos Algarve" loading="lazy" />
+            <div class="dest-card-badge">Lagos · Algarve</div>
+          </div>
+          <div class="dest-card-body">
+            <h3>Lagos</h3>
+            <div class="dest-card-dates">Sept 15–17 · 3 Nights · 🎂 Silvia's Birthday!</div>
+            <ul class="dest-card-sights">
+              <li><a href="https://www.google.com/search?q=Ponta+da+Piedade" target="_blank">Ponta da Piedade</a></li>
+              <li><a href="https://sl.bing.net/hQzca6CXs4W" target="_blank">Benagil Cave</a></li>
+            </ul>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="https://lagos.dompedro.com/pt/galerias/" target="_blank" class="dest-hotel-link">🏨 Dom Pedro — €120/night</a>
+              <a href="https://www.marinaclub.pt/" target="_blank" class="dest-hotel-link">🏨 Marina Club — €110/night</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Porto -->
+        <div class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1513735492246-483525079686?w=800&q=80" alt="Porto" loading="lazy" />
+            <div class="dest-card-badge">Porto</div>
+          </div>
+          <div class="dest-card-body">
+            <h3>Porto</h3>
+            <div class="dest-card-dates">Sept 18–20 · 3 Nights</div>
+            <ul class="dest-card-sights">
+              <li><a href="https://www.casadamusica.com/" target="_blank">Casa da Música</a></li>
+              <li><a href="https://www.google.com/search?q=Livraria+Lello+Porto" target="_blank">Livraria Lello</a></li>
+              <li><a href="https://www.google.com/search?q=Vila+Nova+de+Gaia+port+wine" target="_blank">Vila Nova de Gaia</a></li>
+            </ul>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="https://www.editoryhotels.com/porto-palacio/" target="_blank" class="dest-hotel-link">🏨 Porto Palácio — €150/night</a>
+              <a href="https://www.townhouseporto.com/en/gallery-townhouse-en" target="_blank" class="dest-hotel-link">🏨 Gallery Townhouse — €160/night</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Madeira -->
+        <div class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1585208798174-6cedd86e019a?w=800&q=80" alt="Madeira" loading="lazy" />
+            <div class="dest-card-badge">Madeira · Funchal</div>
+          </div>
+          <div class="dest-card-body">
+            <h3>Madeira</h3>
+            <div class="dest-card-dates">Sept 21–23 · 3 Nights · 🎂 Ana's Birthday!</div>
+            <ul class="dest-card-sights">
+              <li><a href="https://www.google.com/search?q=Fanal+Forest+Madeira" target="_blank">Fanal Forest</a></li>
+              <li><a href="https://sayyestomadeira.com/en/levada-caldeirao-verde/" target="_blank">Levada do Caldeirão Verde</a></li>
+              <li><a href="https://www.google.com/search?q=Pico+do+Arieiro+Pico+Ruivo" target="_blank">Pico do Arieiro → Pico Ruivo</a></li>
+            </ul>
+            <a href="https://www.seboutiquehotel.com/en/" target="_blank" class="dest-hotel-link">🏨 SE Boutique Hotel — €126/night</a>
+          </div>
+        </div>
+
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- Agenda -->
+  <section id="agenda">
+    <div class="container">
+      <span class="section-label">Day by Day</span>
+      <h2 class="section-title">The Full Itinerary</h2>
+      <div class="divider"></div>
+      <p class="section-intro">Fifteen nights across four remarkable destinations. Every day accounted for.</p>
+
+      <div class="agenda-table-wrap">
+        <table class="agenda-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Date</th>
+              <th>Location &amp; Plan</th>
+              <th>Sleeping</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="day-num">1</div><div class="agenda-date">Friday</div></td>
+              <td>Sept 11</td>
+              <td>
+                <div class="agenda-location">✈️ Depart Toronto</div>
+                <div class="agenda-activity">YYZ → LIS. Depart 5:00 PM on overnight flight.</div>
+                <span class="tag tag-travel">Travel Day</span>
+              </td>
+              <td class="agenda-sleep">✈️ Airplane</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">2</div><div class="agenda-date">Saturday</div></td>
+              <td>Sept 12</td>
+              <td>
+                <div class="agenda-location">🏛️ Arrive Lisbon — Belém</div>
+                <div class="agenda-activity">Land at 6:00 AM. Check in, freshen up. Head to <a href="https://www.google.com/search?q=Bel%C3%A9m+Tower" target="_blank">Belém Tower</a> and the waterfront.</div>
+                <span class="tag tag-lisbon">Lisbon</span>
+              </td>
+              <td class="agenda-sleep">🏨 Lisbon</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">3</div><div class="agenda-date">Sunday</div></td>
+              <td>Sept 13</td>
+              <td>
+                <div class="agenda-location">🏛️ Explore Lisbon</div>
+                <div class="agenda-activity">Wander Alfama, ride Tram 28, explore Baixa &amp; Bairro Alto. Recover from jet lag over coffee and pastéis.</div>
+                <span class="tag tag-lisbon">Lisbon</span>
+              </td>
+              <td class="agenda-sleep">🏨 Lisbon</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">4</div><div class="agenda-date">Monday</div></td>
+              <td>Sept 14</td>
+              <td>
+                <div class="agenda-location">🏰 Sintra Day Trip</div>
+                <div class="agenda-activity">Train to <a href="https://www.google.com/search?q=Pena+Palace+Sintra" target="_blank">Sintra</a> (~40 min). Visit Pena Palace &amp; the Moorish Castle. Return to Lisbon for dinner.</div>
+                <span class="tag tag-lisbon">Lisbon</span>
+              </td>
+              <td class="agenda-sleep">🏨 Lisbon</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">5</div><div class="agenda-date">Tuesday</div></td>
+              <td>Sept 15</td>
+              <td>
+                <div class="agenda-location">🚂 Travel to Lagos</div>
+                <div class="agenda-activity">Train south to <a href="https://www.cp.pt/en" target="_blank">Lagos via CP rail</a>. Check in, explore the old town and marina.</div>
+                <span class="agenda-note">🎂 Silvia's Birthday! 🐶</span>
+                <br/><span class="tag tag-lagos">Lagos</span><span class="tag tag-travel">Train Day</span>
+              </td>
+              <td class="agenda-sleep">🏨 Lagos</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">6</div><div class="agenda-date">Wednesday</div></td>
+              <td>Sept 16</td>
+              <td>
+                <div class="agenda-location">🌊 Lagos — Coast &amp; Cliffs</div>
+                <div class="agenda-activity"><a href="https://www.google.com/search?q=Ponta+da+Piedade" target="_blank">Ponta da Piedade</a> sea stacks at sunrise. Boat tour to <a href="https://sl.bing.net/hQzca6CXs4W" target="_blank">Benagil Cave</a> in the afternoon.</div>
+                <span class="tag tag-lagos">Lagos</span>
+              </td>
+              <td class="agenda-sleep">🏨 Lagos</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">7</div><div class="agenda-date">Thursday</div></td>
+              <td>Sept 17</td>
+              <td>
+                <div class="agenda-location">🏖️ Lagos — Beach Day</div>
+                <div class="agenda-activity">Relax on Meia Praia or Camilo Beach. Seafood lunch at the market, explore Algarve towns nearby.</div>
+                <span class="tag tag-lagos">Lagos</span>
+              </td>
+              <td class="agenda-sleep">🏨 Lagos</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">8</div><div class="agenda-date">Friday</div></td>
+              <td>Sept 18</td>
+              <td>
+                <div class="agenda-location">🚂 Travel to Porto</div>
+                <div class="agenda-activity">Train north to <a href="https://www.cp.pt/en" target="_blank">Porto via CP Alfa Pendular</a>. Check in to the Ribeira district. Evening along the Douro.</div>
+                <span class="tag tag-porto">Porto</span><span class="tag tag-travel">Train Day</span>
+              </td>
+              <td class="agenda-sleep">🏨 Porto</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">9</div><div class="agenda-date">Saturday</div></td>
+              <td>Sept 19</td>
+              <td>
+                <div class="agenda-location">🍷 Porto — Wine &amp; Architecture</div>
+                <div class="agenda-activity"><a href="https://www.google.com/search?q=Vila+Nova+de+Gaia+port+wine" target="_blank">Vila Nova de Gaia</a> port wine cellars. Afternoon at <a href="https://www.casadamusica.com/" target="_blank">Casa da Música</a>. Sunset on Ponte Dom Luís I.</div>
+                <span class="tag tag-porto">Porto</span>
+              </td>
+              <td class="agenda-sleep">🏨 Porto</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">10</div><div class="agenda-date">Sunday</div></td>
+              <td>Sept 20</td>
+              <td>
+                <div class="agenda-location">📚 Porto — Books &amp; Bolhão</div>
+                <div class="agenda-activity"><a href="https://www.google.com/search?q=Livraria+Lello+Porto" target="_blank">Livraria Lello</a> bookshop. Mercado do Bolhão for lunch. Wander the azulejo-tiled São Bento station.</div>
+                <span class="tag tag-porto">Porto</span>
+              </td>
+              <td class="agenda-sleep">🏨 Porto</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">11</div><div class="agenda-date">Monday</div></td>
+              <td>Sept 21</td>
+              <td>
+                <div class="agenda-location">✈️ Fly to Madeira</div>
+                <div class="agenda-activity">Morning flight Porto → Funchal. Check in, explore Funchal waterfront and Zona Velha.</div>
+                <span class="agenda-note">🎂 Ana's Birthday!</span>
+                <br/><span class="tag tag-madeira">Madeira</span><span class="tag tag-travel">Flight Day</span>
+              </td>
+              <td class="agenda-sleep">🏨 Madeira</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">12</div><div class="agenda-date">Tuesday</div></td>
+              <td>Sept 22</td>
+              <td>
+                <div class="agenda-location">🌿 Madeira — Levada Hike</div>
+                <div class="agenda-activity"><a href="https://sayyestomadeira.com/en/levada-caldeirao-verde/" target="_blank">Levada do Caldeirão Verde</a> — hike through tunnels and laurel forest to a 100m waterfall.</div>
+                <span class="tag tag-madeira">Madeira</span>
+              </td>
+              <td class="agenda-sleep">🏨 Madeira</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">13</div><div class="agenda-date">Wednesday</div></td>
+              <td>Sept 23</td>
+              <td>
+                <div class="agenda-location">⛰️ Madeira — Peak Hike</div>
+                <div class="agenda-activity"><a href="https://www.google.com/search?q=Pico+do+Arieiro+Pico+Ruivo" target="_blank">Pico do Arieiro → Pico Ruivo</a> ridge hike above the clouds. <a href="https://www.google.com/search?q=Fanal+Forest+Madeira" target="_blank">Fanal Forest</a> in the afternoon.</div>
+                <span class="tag tag-madeira">Madeira</span>
+              </td>
+              <td class="agenda-sleep">🏨 Madeira</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">14</div><div class="agenda-date">Thursday</div></td>
+              <td>Sept 24</td>
+              <td>
+                <div class="agenda-location">✈️ Return to Lisbon</div>
+                <div class="agenda-activity">Fly Funchal → Lisbon. Late afternoon arrival. Final evening stroll through Chiado.</div>
+                <span class="tag tag-lisbon">Lisbon</span><span class="tag tag-travel">Flight Day</span>
+              </td>
+              <td class="agenda-sleep">🏨 Lisbon</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">15</div><div class="agenda-date">Friday</div></td>
+              <td>Sept 25</td>
+              <td>
+                <div class="agenda-location">🛍️ Last Day in Lisbon</div>
+                <div class="agenda-activity">Final pastéis de nata. LX Factory market. Souvenir shopping in Mouraria. Farewell dinner.</div>
+                <span class="tag tag-lisbon">Lisbon</span>
+              </td>
+              <td class="agenda-sleep">🏨 Lisbon</td>
+            </tr>
+            <tr>
+              <td><div class="day-num">16</div><div class="agenda-date">Saturday</div></td>
+              <td>Sept 26</td>
+              <td>
+                <div class="agenda-location">✈️ Depart for Home</div>
+                <div class="agenda-activity">LIS → YYZ. Depart 10:40 AM. Arrive Toronto ~2:00 PM.</div>
+                <span class="tag tag-travel">Travel Day</span>
+              </td>
+              <td class="agenda-sleep">🏠 Home</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transportation -->
+  <section id="transport">
+    <div class="container">
+      <span class="section-label">Getting Around</span>
+      <h2 class="section-title">Transport &amp; Logistics</h2>
+      <div class="divider"></div>
+      <p class="section-intro">Portugal has excellent train connections between its major cities. Two internal flights round out the journey.</p>
+      <div class="transport-grid">
+        <div class="transport-card">
+          <div class="transport-icon">✈️</div>
+          <h3>Toronto → Lisbon</h3>
+          <p>Direct or 1-stop transatlantic flight. Depart Friday Sept 11 at 5:00 PM, arrive Saturday Sept 12 at 6:00 AM local time.</p>
+          <span style="font-size:0.85rem; color:#aaa;">Budget: ~$2,200 CAD return (both travelers)</span>
+        </div>
+        <div class="transport-card">
+          <div class="transport-icon">🚂</div>
+          <h3>Lisbon → Lagos</h3>
+          <p>CP regional train from Lisboa Oriente to Lagos. Journey takes approximately 3.5–4 hours through the Alentejo landscape.</p>
+          <a href="https://www.cp.pt/en" target="_blank" class="transport-link">Book via CP Portugal →</a><br/><br/>
+          <span style="font-size:0.85rem; color:#aaa;">Budget: ~$160 CAD</span>
+        </div>
+        <div class="transport-card">
+          <div class="transport-icon">🚂</div>
+          <h3>Lagos → Porto</h3>
+          <p>CP <a href="https://liferaycp.preprod.pdmfc.com/en/comboios/longo-curso/alfa-pendular" target="_blank">Alfa Pendular</a> service (with change in Lisbon or Tunes). Premium comfortable train north through the Algarve and Alentejo.</p>
+          <a href="https://www.cp.pt/en" target="_blank" class="transport-link">Book via CP Portugal →</a><br/><br/>
+          <span style="font-size:0.85rem; color:#aaa;">Budget: ~$200 CAD</span>
+        </div>
+        <div class="transport-card">
+          <div class="transport-icon">✈️</div>
+          <h3>Porto ↔ Madeira</h3>
+          <p>Short internal flight from Porto (OPO) to Funchal Madeira (FNC), approximately 2 hours. Return flight Funchal → Lisbon (LIS).</p>
+          <span style="font-size:0.85rem; color:#aaa;">Budget: ~$600 CAD (both travelers, both legs)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Budget -->
+  <section id="budget">
+    <div class="container">
+      <span class="section-label">The Numbers</span>
+      <h2 class="section-title">Budget Breakdown</h2>
+      <div class="divider"></div>
+      <p class="section-intro">All figures in Canadian dollars. Exchange rate used: €100 = $161 CAD.</p>
+
+      <div class="budget-grid">
+        <div>
+          <table class="budget-table">
+            <tr>
+              <td>✈️ Flights YYZ ↔ LIS (return)</td>
+              <td>$2,200</td>
+            </tr>
+            <tr>
+              <td>✈️ Internal flights (Porto ↔ Madeira + Funchal → LIS)</td>
+              <td>$600</td>
+            </tr>
+            <tr>
+              <td>🚂 Train to Lagos</td>
+              <td>$160</td>
+            </tr>
+            <tr>
+              <td>🚂 Train to Porto</td>
+              <td>$200</td>
+            </tr>
+            <tr>
+              <td>🏨 Hotels (~14 nights avg. €145/night × 1.65)</td>
+              <td>$3,353</td>
+            </tr>
+            <tr class="total-row">
+              <td>Total (2 travelers)</td>
+              <td>$6,513</td>
+            </tr>
+          </table>
+          <p class="exchange-note">Note: Does not include meals, activities, or incidentals.<br/>Hotel avg based on listed options (€110–€375/night range).</p>
+
+          <!-- Hotel reference -->
+          <div style="margin-top:48px;">
+            <h4 style="font-family:'Playfair Display',serif; color:#d4a96a; margin-bottom:20px; font-size:1rem; letter-spacing:0.1em; text-transform:uppercase;">Hotel Options at a Glance</h4>
+            <table class="budget-table" style="font-size:0.82rem;">
+              <tr><td style="color:#888;">Lisbon — <a href="https://www.editoryhotels.com/riverside-apolonia-lisboa/" target="_blank" style="color:#d4a96a;">The Editory Riverside</a></td><td>€205 / ~$330</td></tr>
+              <tr><td style="color:#888;">Lagos — <a href="https://lagos.dompedro.com/pt/galerias/" target="_blank" style="color:#d4a96a;">Dom Pedro</a></td><td>€120 / ~$193</td></tr>
+              <tr><td style="color:#888;">Lagos — <a href="https://www.marinaclub.pt/" target="_blank" style="color:#d4a96a;">Marina Club</a></td><td>€110 / ~$177</td></tr>
+              <tr><td style="color:#888;">Porto — <a href="https://www.editoryhotels.com/porto-palacio/" target="_blank" style="color:#d4a96a;">Porto Palácio</a></td><td>€150 / ~$242</td></tr>
+              <tr><td style="color:#888;">Porto — <a href="https://www.townhouseporto.com/en/gallery-townhouse-en" target="_blank" style="color:#d4a96a;">Gallery Townhouse</a></td><td>€160 / ~$258</td></tr>
+              <tr><td style="color:#888;">Porto — <a href="#" target="_blank" style="color:#d4a96a;">Pestana Vintage</a></td><td>€375 / ~$604</td></tr>
+              <tr><td style="color:#888;">Madeira — <a href="https://www.seboutiquehotel.com/en/" target="_blank" style="color:#d4a96a;">SE Boutique Hotel</a></td><td>€126 / ~$203</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="budget-highlight">
+            <div class="label">Total Trip Cost</div>
+            <div class="amount">$6,513</div>
+            <div class="per-person">Canadian Dollars · 2 Travelers</div>
+            <div class="budget-stat-row">
+              <span class="stat-label">Per Person</span>
+              <span class="stat-value">$3,257 CAD</span>
+            </div>
+            <div class="budget-stat-row">
+              <span class="stat-label">Nights Away</span>
+              <span class="stat-value">15 nights</span>
+            </div>
+            <div class="budget-stat-row">
+              <span class="stat-label">Destinations</span>
+              <span class="stat-value">4 cities</span>
+            </div>
+            <div class="budget-stat-row">
+              <span class="stat-label">Exchange Rate</span>
+              <span class="stat-value">€100 = $161 CAD</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span class="footer-brand">Portugal '26</span>
+    Sept 11 – Sept 26, 2026 &nbsp;·&nbsp; Anahita &amp; Brad &nbsp;·&nbsp; YYZ → LIS → Lagos → Porto → FNC → LIS → YYZ<br/>
+    <span style="font-size:0.72rem; margin-top:8px; display:block; color:#444;">
+      Images via <a href="https://unsplash.com" target="_blank" style="color:#666;">Unsplash</a>. Map via Google Maps.
+    </span>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Smooth active nav highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.style.color = link.getAttribute('href') === '#' + entry.target.id ? '#8b6f47' : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => observer.observe(s));
+
+    // Interactive map with pin drops
+    const map = L.map('trip-map', { zoomControl: true, scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 18
+    }).addTo(map);
+
+    const blueIcon = L.icon({
+      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+      iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
+    });
+
+    const stops = [
+      { name: 'Lisbon', dates: 'Sept 12–14', coords: [38.7169, -9.1399] },
+      { name: 'Lagos', dates: 'Sept 15–17', coords: [37.1022, -8.6732] },
+      { name: 'Porto', dates: 'Sept 18–20', coords: [41.1579, -8.6291] },
+      { name: 'Madeira', dates: 'Sept 21–23', coords: [32.6669, -16.9241] },
+    ];
+
+    const markers = stops.map(s => {
+      const m = L.marker(s.coords, { icon: blueIcon }).addTo(map);
+      m.bindPopup(`<strong>${s.name}</strong><br/>${s.dates}`);
+      return m;
+    });
+
+    const group = L.featureGroup(markers);
+    map.fitBounds(group.getBounds().pad(0.2));
+  </script>
+
+</body>
+</html>
